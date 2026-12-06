@@ -1,0 +1,2 @@
+# osismpk2627.github.io
+WEBSITE OSISMPK SMP TARUNA BAKTI 26/27
