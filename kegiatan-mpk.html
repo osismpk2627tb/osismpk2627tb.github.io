@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Kerja &amp; Kegiatan MPK — SMP Taruna Bakti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="accessibility.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(220, 38, 38, 0.15) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(rgba(248, 113, 113, 0.13) 1px, transparent 1px);
+    }
+
+    .proker-card {
+      box-shadow: 0 8px 26px -8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .proker-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px -10px rgba(220, 38, 38, 0.22);
+    }
+
+    .proker-card-pending {
+      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.06);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .proker-card-pending:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px -10px rgba(100, 116, 139, 0.22);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-100 { animation-delay: 0.08s; }
+    .delay-200 { animation-delay: 0.16s; }
+
+    html.reduce-motion * { animation: none !important; transition: none !important; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-red-600 selection:text-white">
+
+  <!-- NAVBAR MERAH -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b-2 border-red-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-xl bg-red-600 text-white border border-red-500 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img src="https://placehold.co/40x40/dc2626/ffffff?text=MPK" alt="Logo MPK" class="w-full h-full object-cover">
+        </a>
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center flex-wrap">
+          <a href="index.html" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">OSIS/MPK</a>
+          <span class="mx-1.5 text-slate-300 dark:text-slate-700">/</span>
+          <a href="https://smp.tarunabakti.sch.id/" target="_blank" rel="noopener noreferrer"
+             class="text-red-600 dark:text-red-400 hover:underline underline-offset-4">
+            Taruna Bakti
+          </a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button type="button" onclick="goBackPage('index-mpk.html')"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <span>←</span>
+          <span>Portal MPK</span>
+        </button>
+
+        <a href="kegiatan-osis.html"
+           class="hidden md:inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200/80 dark:border-blue-900/60 hover:bg-blue-100 dark:hover:bg-blue-950 transition">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <span>Kegiatan OSIS</span>
+        </a>
+
+        <button id="openMenuBtn" type="button" aria-label="Buka Menu dan Accessibility"
+                class="w-10 h-10 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white flex items-center justify-center shadow-sm shadow-red-600/25 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 relative overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-x-0 top-0 h-96 bg-grid-pattern pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+    <div aria-hidden="true" class="absolute -top-24 right-1/4 w-[480px] h-[260px] rounded-full bg-red-500/12 dark:bg-red-500/15 blur-3xl pointer-events-none"></div>
+    <div aria-hidden="true" class="absolute top-32 -left-20 w-[340px] h-[240px] rounded-full bg-rose-500/10 dark:bg-rose-500/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
+
+      <!-- ================= HERO BANNER ================= -->
+      <section class="animate-fade-up space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goBackPage('index-mpk.html')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-red-500 hover:text-red-600 dark:hover:text-red-400 shadow-2xs transition cursor-pointer">
+            <span>←</span>
+            <span>Kembali ke Portal MPK</span>
+          </button>
+
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 border border-red-200 dark:border-red-800/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 dark:bg-red-400"></span>
+            AGENDA &amp; PROKER 2026–2027
+          </span>
+        </div>
+
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+          <div aria-hidden="true" class="absolute -right-12 -bottom-12 w-52 h-52 rounded-full bg-red-600/5 dark:bg-red-500/10 pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400">
+                <span class="w-6 h-[2px] bg-red-600 dark:bg-red-400"></span>
+                <span>Program Kerja Unggulan</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                Kegiatan <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-rose-600 dark:from-red-400 dark:to-rose-400">MPK Taruna Bakti</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Program kerja unggulan Majelis Perwakilan Kelas SMP Taruna Bakti dalam menjaring aspirasi siswa, memantau kinerja pengurus, dan mengevaluasi setiap kegiatan OSIS/MPK.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <a href="#daftar-proker-mpk"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-sm shadow-red-600/20 transition">
+                  <span>Lihat Daftar Proker</span>
+                  <span>↓</span>
+                </a>
+                <a href="mpk.html"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 text-xs font-extrabold border border-slate-200 dark:border-slate-700 transition">
+                  <span>Struktur &amp; Komisi</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Statistik Status Proker MPK -->
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 shrink-0 lg:w-52">
+              <div class="p-3.5 rounded-2xl bg-red-50/80 dark:bg-red-950/40 border border-red-200/80 dark:border-red-900/60">
+                <p class="text-xl sm:text-2xl font-extrabold text-red-600 dark:text-red-400">3</p>
+                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Program Unggulan</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60">
+                <p class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">2</p>
+                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Sudah Terlaksana</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                <p class="text-xl sm:text-2xl font-extrabold text-slate-600 dark:text-slate-300">1</p>
+                <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Belum Dilakukan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 1: DAFTAR PROGRAM KERJA MPK ================= -->
+      <section id="daftar-proker-mpk" aria-labelledby="judulProkerMpk" class="animate-fade-up delay-100 space-y-8 scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400">
+              Realisasi &amp; Rencana Kerja
+            </span>
+            <h2 id="judulProkerMpk" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Program Kerja <span class="text-red-600 dark:text-red-400">MPK</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl">
+              Kartu berwarna menandakan kegiatan sudah terlaksana, sedangkan kartu bernuansa abu-abu merupakan agenda yang akan segera dilaksanakan.
+            </p>
+          </div>
+
+          <!-- Filter Status Kegiatan -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" onclick="filterMpkProker('all')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-red-600 text-white shadow-xs transition cursor-pointer">
+              Semua (3)
+            </button>
+            <button type="button" data-filter="done" onclick="filterMpkProker('done')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-red-500 transition cursor-pointer">
+              Terlaksana (2)
+            </button>
+            <button type="button" data-filter="pending" onclick="filterMpkProker('pending')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 transition cursor-pointer">
+              Belum Dilakukan (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- GRID 3 KARTU PROKER MPK -->
+        <div id="prokerMpkGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- 01. TARBAK VOICEBOX (BELUM DILAKUKAN - GREY) -->
+          <article data-status="pending"
+                   class="proker-card-pending group rounded-3xl bg-slate-100/90 dark:bg-slate-900/70 border border-slate-300/90 dark:border-slate-800 overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <!-- Placeholder Foto Tarbak VoiceBox (otomatis grayscale karena belum dilakukan) -->
+              <img src="https://placehold.co/640x400/94a3b8/ffffff?text=Tarbak+VoiceBox"
+                   alt="Tarbak VoiceBox - Program Kerja MPK"
+                   class="w-full h-full object-cover grayscale opacity-75 group-hover:scale-105 transition-transform duration-500">
+
+              <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800/85 text-slate-200 backdrop-blur-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                Belum Dilakukan
+              </span>
+
+              <span class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 text-xs font-extrabold flex items-center justify-center shadow-sm">
+                01
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    Komisi D &amp; Humas
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">• Google Forms</span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-700 dark:text-slate-200">
+                  Tarbak VoiceBox
+                </h3>
+
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Survei terbuka berupa Google Forms bagi siswa-siswi untuk memberi ide dan masukan kepada OSIS dan MPK.
+                </p>
+              </div>
+
+              <button type="button" onclick="openProkerModal(0)"
+                      class="w-full pt-3.5 border-t border-slate-200/90 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                <span>Lihat Detail Rencana</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02. LAPORAN KINERJA PENGURUS (SUDAH TERLAKSANA - PLACEHOLDER FOTO) -->
+          <article data-status="done"
+                   class="proker-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500 overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] w-full bg-red-100 dark:bg-red-950 overflow-hidden">
+              <!-- Placeholder Foto Laporan Kinerja Pengurus (ganti src dengan dokumentasi nanti) -->
+              <img src="https://placehold.co/640x400/dc2626/ffffff?text=Laporan+Kinerja+Pengurus"
+                   alt="Laporan Kinerja Pengurus - Program Kerja MPK"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+              <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                Sudah Terlaksana
+              </span>
+
+              <span class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white text-red-600 text-xs font-extrabold flex items-center justify-center shadow-sm">
+                02
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300">
+                    Komisi B &amp; Komisi C
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">• Berkala</span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+                  Laporan Kinerja Pengurus
+                </h3>
+
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Laporan yang berisi tentang peningkatan secara akademis dan penilaian keorganisasian setiap pengurus.
+                </p>
+              </div>
+
+              <button type="button" onclick="openProkerModal(1)"
+                      class="w-full pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-red-600 dark:text-red-400 transition cursor-pointer">
+                <span>Lihat Detail Kegiatan</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03. LAPORAN EVALUASI ACARA (SUDAH TERLAKSANA - PLACEHOLDER FOTO) -->
+          <article data-status="done"
+                   class="proker-card group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500 overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] w-full bg-rose-100 dark:bg-rose-950 overflow-hidden">
+              <!-- Placeholder Foto Laporan Evaluasi Acara (ganti src dengan dokumentasi nanti) -->
+              <img src="https://placehold.co/640x400/e11d48/ffffff?text=Laporan+Evaluasi+Acara"
+                   alt="Laporan Evaluasi Acara - Program Kerja MPK"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+              <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                Sudah Terlaksana
+              </span>
+
+              <span class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white text-rose-600 text-xs font-extrabold flex items-center justify-center shadow-sm">
+                03
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+                    Komisi E &amp; Sekretaris MPK
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">• Pasca-Acara</span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                  Laporan Evaluasi Acara
+                </h3>
+
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Laporan evaluasi acara OSIS/MPK yang dibuat dengan bantuan sekretaris MPK setelah setiap acara berlangsung.
+                </p>
+              </div>
+
+              <button type="button" onclick="openProkerModal(2)"
+                      class="w-full pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-rose-600 dark:text-rose-400 transition cursor-pointer">
+                <span>Lihat Detail Kegiatan</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: PILAR PENGAWASAN & ASPIRASI MPK ================= -->
+      <section aria-labelledby="judulPilarMpk" class="animate-fade-up delay-200 space-y-6">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400">
+                Sinergi Komisi A–E
+              </span>
+              <h2 id="judulPilarMpk" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                Fokus Utama Pengawasan MPK
+              </h2>
+            </div>
+
+            <a href="kegiatan-osis.html"
+               class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline">
+              <span>Lihat Program Kerja OSIS</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-red-600 text-white text-xs font-extrabold items-center justify-center">1</span>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Penjaringan Aspirasi</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Menghimpun ide, kritik, dan saran dari seluruh siswa melalui survei terbuka Tarbak VoiceBox untuk diteruskan ke OSIS dan sekolah.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-rose-600 text-white text-xs font-extrabold items-center justify-center">2</span>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Pemantauan Akademik &amp; Sikap</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Memantau perkembangan nilai akademis serta keaktifan, kerja sama, tanggung jawab, dan inisiatif setiap pengurus secara berkala.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+              <span class="inline-flex w-7 h-7 rounded-lg bg-red-700 text-white text-xs font-extrabold items-center justify-center">3</span>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Evaluasi Pasca-Acara</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Menyusun laporan evaluasi resmi bersama sekretaris MPK setiap kali acara selesai demi peningkatan kualitas kegiatan berikutnya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER MERAH -->
+  <footer class="bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-t-2 border-red-600">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 MPK SMP Taruna Bakti. All Rights Reserved.</p>
+      <p>Website By <span class="font-bold text-red-600 dark:text-red-400">Sekbid 8</span></p>
+    </div>
+  </footer>
+
+  <!-- ================= POP-UP MODAL DETAIL PROGRAM KERJA MPK ================= -->
+  <div id="prokerModal" role="dialog" aria-modal="true" aria-labelledby="prokerModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="prokerModalBackdrop" onclick="closeProkerModal()" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <div id="prokerModalCard" class="relative z-10 w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
+      <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-rose-600 to-orange-500 shrink-0"></div>
+
+      <div class="px-6 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">
+          Detail Program Kerja MPK
+        </span>
+        <button type="button" onclick="closeProkerModal()" aria-label="Tutup pop-up"
+                class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/60 text-slate-500 hover:text-red-600 flex items-center justify-center transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-7 overflow-y-auto space-y-5 flex-1 min-h-0">
+        <div class="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+          <img id="prokerModalImg" src="" alt="" class="w-full h-full object-cover">
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="prokerModalStatus" class="px-3 py-1 rounded-full text-xs font-extrabold">
+              Status
+            </span>
+            <span id="prokerModalOwner" class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300">
+              Komisi
+            </span>
+          </div>
+
+          <h3 id="prokerModalTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            Nama Program
+          </h3>
+
+          <p id="prokerModalDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Deskripsi program.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">
+            Fokus &amp; Bentuk Kegiatan
+          </p>
+          <ul id="prokerModalPoints" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200"></ul>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="navigateProkerModal(-1)"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-red-500 hover:text-red-600 transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+          <button type="button" onclick="navigateProkerModal(1)"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-red-500 hover:text-red-600 transition cursor-pointer">
+            Berikutnya →
+          </button>
+        </div>
+
+        <button type="button" onclick="closeProkerModal()"
+                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-red-600 hover:bg-red-700 text-white shadow-xs transition cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MPK_PROKER_DATA = [
+      {
+        title: 'Tarbak VoiceBox',
+        status: 'pending',
+        statusLabel: 'Belum Dilakukan',
+        owner: 'Komisi D & Humas',
+        img: 'https://placehold.co/640x400/94a3b8/ffffff?text=Tarbak+VoiceBox',
+        desc: 'Survei terbuka berupa Google Forms yang disediakan oleh MPK bagi seluruh siswa-siswi SMP Taruna Bakti untuk memberikan ide, penilaian acara, serta masukan konstruktif kepada OSIS dan MPK.',
+        points: [
+          'Formulir survei terbuka berisi penilaian acara keseluruhan serta saran kegiatan berikutnya.',
+          'Menjadi wadah aspirasi yang mudah diakses seluruh siswa dari kelas 7, 8, dan 9.',
+          'Hasil masukan dirangkum MPK sebagai bahan pertimbangan program kerja OSIS/MPK.'
+        ]
+      },
+      {
+        title: 'Laporan Kinerja Pengurus',
+        status: 'done',
+        statusLabel: 'Sudah Terlaksana',
+        owner: 'Komisi B & Komisi C',
+        img: 'https://placehold.co/640x400/dc2626/ffffff?text=Laporan+Kinerja+Pengurus',
+        desc: 'Laporan evaluasi bulanan yang memuat pemantauan peningkatan prestasi akademis sekaligus penilaian kinerja keorganisasian setiap pengurus.',
+        points: [
+          'Memantau perkembangan nilai akademis pengurus agar tetap seimbang dengan kegiatan organisasi.',
+          'Penilaian keorganisasian meliputi aspek sikap, kerja sama, tanggung jawab, dan inisiatif.',
+          'Disusun secara rutin setiap bulan untuk menjaga kualitas kinerja tiap bidang.'
+        ]
+      },
+      {
+        title: 'Laporan Evaluasi Acara',
+        status: 'done',
+        statusLabel: 'Sudah Terlaksana',
+        owner: 'Komisi E & Sekretaris MPK',
+        img: 'https://placehold.co/640x400/e11d48/ffffff?text=Laporan+Evaluasi+Acara',
+        desc: 'Laporan resmi evaluasi setiap kegiatan OSIS/MPK yang disusun dengan bantuan sekretaris MPK segera setelah acara selesai dilaksanakan.',
+        points: [
+          'Mencatat jalannya pelaksanaan acara mulai dari persiapan hingga penutupan.',
+          'Menganalisis kendala lapangan serta masukan peserta sebagai catatan perbaikan.',
+          'Didokumentasikan secara sistematis bersama sekretaris MPK untuk arsip organisasi.'
+        ]
+      }
+    ];
+
+    let currentProkerIdx = 0;
+
+    function renderProkerModal(index) {
+      const item = MPK_PROKER_DATA[index];
+      if (!item) return;
+      currentProkerIdx = index;
+
+      const imgEl = document.getElementById('prokerModalImg');
+      const statusEl = document.getElementById('prokerModalStatus');
+      const ownerEl = document.getElementById('prokerModalOwner');
+      const titleEl = document.getElementById('prokerModalTitle');
+      const descEl = document.getElementById('prokerModalDesc');
+      const pointsEl = document.getElementById('prokerModalPoints');
+
+      if (imgEl) {
+        imgEl.src = item.img;
+        imgEl.alt = item.title;
+        imgEl.className = item.status === 'pending'
+          ? 'w-full h-full object-cover grayscale opacity-75'
+          : 'w-full h-full object-cover';
+      }
+      if (statusEl) {
+        statusEl.textContent = item.statusLabel;
+        statusEl.className = item.status === 'done'
+          ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white'
+          : 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      }
+      if (ownerEl) ownerEl.textContent = item.owner;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (pointsEl) {
+        pointsEl.innerHTML = item.points
+          .map(
+            (pt) =>
+              `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-600 dark:bg-red-400 mt-2 shrink-0"></span><span>${pt}</span></li>`
+          )
+          .join('');
+      }
+    }
+
+    function openProkerModal(index) {
+      const modal = document.getElementById('prokerModal');
+      const backdrop = document.getElementById('prokerModalBackdrop');
+      const card = document.getElementById('prokerModalCard');
+      if (!modal || !backdrop || !card) return;
+
+      renderProkerModal(index);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.documentElement.style.overflowY = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.style.opacity = '1';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      });
+    }
+
+    function closeProkerModal() {
+      const modal = document.getElementById('prokerModal');
+      const backdrop = document.getElementById('prokerModalBackdrop');
+      const card = document.getElementById('prokerModalCard');
+      if (!modal || !backdrop || !card) return;
+
+      backdrop.style.opacity = '0';
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.95)';
+      document.documentElement.style.overflowY = '';
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 250);
+    }
+
+    function navigateProkerModal(step) {
+      const total = MPK_PROKER_DATA.length;
+      renderProkerModal((currentProkerIdx + step + total) % total);
+    }
+
+    function filterMpkProker(status) {
+      const cards = document.querySelectorAll('#prokerMpkGrid [data-status]');
+      const buttons = document.querySelectorAll('[data-filter]');
+
+      cards.forEach((card) => {
+        const match = status === 'all' || card.getAttribute('data-status') === status;
+        card.classList.toggle('hidden', !match);
+      });
+
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === status;
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-red-600 text-white shadow-xs transition cursor-pointer'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-red-500 transition cursor-pointer';
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('prokerModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeProkerModal();
+      if (e.key === 'ArrowRight') navigateProkerModal(1);
+      if (e.key === 'ArrowLeft') navigateProkerModal(-1);
+    });
+  </script>
+</body>
+</html>
