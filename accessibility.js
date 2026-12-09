@@ -743,6 +743,27 @@
     }, 220);
   }
 
+function showLoginSuccessLoadingOverlay() {
+    if (document.getElementById('smptbLoginLoadingOverlay')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'smptbLoginLoadingOverlay';
+    overlay.setAttribute('role', 'status');
+    overlay.setAttribute('aria-live', 'polite');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity 0.2s ease;';
+    overlay.innerHTML = `
+      <div style="background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:20px;padding:24px 28px;max-width:300px;width:100%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.45);">
+        <div style="width:40px;height:40px;margin:0 auto 14px;border:3.5px solid rgba(148,163,184,0.3);border-top-color:#3b82f6;border-radius:50%;animation:smptbSpin 0.75s linear infinite;"></div>
+        <p style="font-size:14px;font-weight:800;margin:0 0 4px;">Login Berhasil</p>
+        <p style="font-size:12px;color:#94a3b8;margin:0;">Menyiapkan sesi... &amp; memuat ulang...</p>
+      </div>
+      <style>@keyframes smptbSpin{to{transform:rotate(360deg);}}</style>
+    `;
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => {
+      overlay.style.opacity = '1';
+    });
+  }
+
   async function submitAdminLoginForm(e) {
     if (e) e.preventDefault();
     const userInput = document.getElementById('adminUsernameInput');
@@ -753,26 +774,22 @@
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Menyinkronkan...';
+      submitBtn.textContent = 'Memverifikasi...';
     }
 
     const result = await loginAdmin(userInput.value, passInput.value);
 
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Masuk Admin';
-    }
-
     if (result.ok) {
       closeAdminLoginModal();
-      const scrollBody = document.getElementById('smptbA11yScrollBody');
-      if (scrollBody) {
-        requestAnimationFrame(() => {
-          scrollBody.scrollTo({ top: scrollBody.scrollHeight, behavior: 'smooth' });
-        });
-      }
-      window.dispatchEvent(new Event('smptb-admin-auth-changed'));
+      showLoginSuccessLoadingOverlay();
+      setTimeout(() => {
+        window.location.reload();
+      }, 900);
     } else {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk Admin';
+      }
       if (errorMsg) {
         errorMsg.textContent = result.message || 'Username atau password salah.';
         errorMsg.classList.remove('hidden');
@@ -831,11 +848,9 @@
     recordActivityLog('Navigasi', 'Buka Halaman', `Mengakses halaman ${currentPage}`);
 
     const navItems = [
-      { label: 'Beranda', href: 'index.html', badge: 'Utama' },
-      { label: 'Halaman OSIS', href: 'index-osis.html', badge: 'Biru' },
-      { label: 'Halaman MPK', href: 'index-mpk.html', badge: 'Merah' },
-      { label: 'Kegiatan OSIS', href: 'kegiatan-osis.html', badge: 'Proker' },
-      { label: 'Kegiatan MPK', href: 'kegiatan-mpk.html', badge: 'Komisi' }
+      { label: 'Beranda', href: 'index.html', badge: '↗' },
+      { label: 'Halaman OSIS', href: 'index-osis.html', badge: '↗' },
+      { label: 'Halaman MPK', href: 'index-mpk.html', badge: '↗' },
     ];
 
     const navLinksHTML = navItems.map((item) => {
@@ -986,7 +1001,7 @@
 
               <div id="a11yAdminGuestBox" class="space-y-3">
                 <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Login Admin untuk mendapatkan <strong>Token Sesi</strong> sebelum membuka <strong>NOTES</strong>, <strong>LOGS</strong>, dan <strong>LOGINS</strong>.
+                  Login Admin untuk mendapatkan <strong>Token Sesi</strong>.
                 </p>
                 <button id="openAdminLoginBtn" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
                   Login Admin
