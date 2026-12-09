@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — LOGINS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="accessibility.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOPBAR POLOS TANPA LOGO -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+        <span>Admin</span>
+        <span class="text-slate-400">/</span>
+        <span class="text-blue-600 dark:text-blue-400">LOGINS</span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+        <button type="button" onclick="window.smptbAdmin?.navigate('notes.html')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">Notes</button>
+        <button type="button" onclick="window.smptbAdmin?.navigate('logs.html')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">Logs</button>
+        <button type="button" onclick="window.smptbAdmin?.navigate('logins.html')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 text-white cursor-pointer">Logins</button>
+        <button id="headerLogoutBtn" type="button" onclick="window.smptbAdmin?.logout()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Logout</button>
+        <button id="openMenuBtn" type="button" aria-label="Buka Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-8">
+    <!-- TAMPILAN JIKA BELUM ADA TOKEN LOGIN -->
+    <div id="unauthorizedBox" class="hidden max-w-md mx-auto my-12 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4">
+      <p class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">Token Login Diperlukan</p>
+      <h1 class="text-lg font-extrabold text-slate-900 dark:text-white">Akses Halaman LOGINS Terkunci</h1>
+      <p class="text-xs text-slate-600 dark:text-slate-300">Kamu harus login terlebih dahulu untuk mendapatkan token sesi sebelum melihat daftar sesi ACTIVE / INACTIVE.</p>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Kembali</a>
+        <button type="button" onclick="window.smptbAdmin?.openLoginModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Login Admin</button>
+      </div>
+    </div>
+
+    <!-- KONTEN LOGINS -->
+    <div id="authorizedContent" class="hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Sesi Login Admin (ACTIVE / INACTIVE)</h1>
+          <p id="sessionInfoText" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">-</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleCloudConfigBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 hover:bg-slate-800 cursor-pointer">
+            Atur Cloud DB
+          </button>
+          <button id="syncCloudBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 cursor-pointer">
+            Sync Cloud
+          </button>
+          <input id="searchAuthInput" type="text" placeholder="Cari IP / token..." class="px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-blue-600">
+          <select id="filterAuthStatus" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
+            <option value="ALL">Semua Status</option>
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PANEL PENGATURAN CLOUD URL -->
+      <div id="cloudConfigPanel" class="hidden p-4 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white">Koneksi Cloud Database (Firebase Realtime DB URL)</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Simpan data sesi ACTIVE/INACTIVE ke cloud agar terbaca di semua perangkat &amp; browser.</p>
+          </div>
+          <span id="cloudStatusIndicator" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Local Only</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="cloudUrlInput" type="url" placeholder="https://project-kamu-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 px-3 py-2 rounded-lg text-xs font-mono bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-blue-600">
+          <button id="saveCloudUrlBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Simpan &amp; Sync</button>
+        </div>
+      </div>
+
+      <!-- RINGKASAN STATUS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-bold text-slate-500">Sesi ACTIVE</p>
+          <p id="statActiveCount" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-bold text-slate-500">Sesi INACTIVE</p>
+          <p id="statInactiveCount" class="text-xl font-extrabold text-slate-600 dark:text-slate-400 mt-0.5">0</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-bold text-slate-500">Penyimpanan</p>
+          <p id="statStorageMode" class="text-xs font-extrabold text-blue-600 dark:text-blue-400 mt-1.5">Local Storage</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-bold text-slate-500">IP Saat Ini</p>
+          <p id="statCurrentIp" class="text-xs font-mono font-extrabold text-slate-900 dark:text-white mt-1.5">-</p>
+        </div>
+      </div>
+
+      <!-- TABEL SESI ACTIVE / INACTIVE -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">IP Address</th>
+                <th class="py-3 px-4">Username</th>
+                <th class="py-3 px-4">Waktu Login</th>
+                <th class="py-3 px-4">Aktif Terakhir</th>
+                <th class="py-3 px-4">Waktu Logout</th>
+                <th class="py-3 px-4">Perangkat &amp; Token</th>
+                <th class="py-3 px-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="authTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function updateCloudBadges() {
+      if (!window.smptbAdmin) return;
+      const configured = window.smptbAdmin.cloud.isConfigured();
+      const indicator = document.getElementById('cloudStatusIndicator');
+      const statMode = document.getElementById('statStorageMode');
+      const urlInput = document.getElementById('cloudUrlInput');
+
+      if (urlInput && !urlInput.value) {
+        urlInput.value = window.smptbAdmin.cloud.getUrl();
+      }
+
+      if (configured) {
+        if (indicator) {
+          indicator.textContent = 'Cloud Terhubung';
+          indicator.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+        }
+        if (statMode) statMode.textContent = 'Cloud Synced';
+      } else {
+        if (indicator) {
+          indicator.textContent = 'Local Only';
+          indicator.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        }
+        if (statMode) statMode.textContent = 'Local Storage';
+      }
+    }
+
+    function renderAuthTable() {
+      const tbody = document.getElementById('authTableBody');
+      const query = (document.getElementById('searchAuthInput')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('filterAuthStatus')?.value || 'ALL';
+      if (!tbody || !window.smptbAdmin) return;
+
+      const rawSessions = JSON.parse(localStorage.getItem(window.smptbAdmin.keys.authSessions) || '[]');
+      const currentSession = window.smptbAdmin.getSession();
+
+      document.getElementById('statActiveCount').textContent = String(rawSessions.filter((x) => x.status === 'ACTIVE').length);
+      document.getElementById('statInactiveCount').textContent = String(rawSessions.filter((x) => x.status === 'INACTIVE').length);
+      document.getElementById('statCurrentIp').textContent = currentSession ? currentSession.ip : '-';
+      updateCloudBadges();
+
+      const filtered = rawSessions.filter((item) => {
+        const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
+        const matchQuery = !query ||
+          (item.ip || '').toLowerCase().includes(query) ||
+          (item.username || '').toLowerCase().includes(query) ||
+          (item.token || '').toLowerCase().includes(query);
+        return matchStatus && matchQuery;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 px-4 text-center text-slate-500">Belum ada sesi login yang tercatat.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item) => {
+        const isActive = item.status === 'ACTIVE';
+        const badgeCls = isActive
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
+          : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-300 dark:border-slate-700';
+
+        const countBadge = (item.loginCount && item.loginCount > 1)
+          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-mono text-[10px]">${item.loginCount}x</span>`
+          : '';
+
+        const actionBtn = isActive
+          ? `<button type="button" onclick="forceDeactivateSession('${item.id}', '${item.token}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 hover:bg-red-100 cursor-pointer">Set Inactive</button>`
+          : `<span class="text-[11px] text-slate-400">Selesai</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${badgeCls}">${item.status}</span>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono font-bold text-blue-600 dark:text-blue-400">
+              ${item.ip}${countBadge}
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap font-bold">${item.username}</td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-500">${item.loginTime || '-'}</td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-500">${item.lastActive || '-'}</td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-slate-500">${item.logoutTime || '-'}</td>
+            <td class="py-3 px-4">
+              <p class="font-semibold text-slate-700 dark:text-slate-200">${item.device || '-'}</p>
+              <p class="font-mono text-[10px] text-slate-400">${item.token || '-'}</p>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap text-right">${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function forceDeactivateSession(sessionId, sessionToken) {
+      if (!window.smptbAdmin) return;
+      const current = window.smptbAdmin.getSession();
+      if (current && current.token === sessionToken) {
+        await window.smptbAdmin.logout();
+        return;
+      }
+      await window.smptbAdmin.markSessionInactive(null, sessionId);
+      renderAuthTable();
+    }
+
+    async function syncNow() {
+      if (!window.smptbAdmin) return;
+      const btn = document.getElementById('syncCloudBtn');
+      if (btn) btn.textContent = 'Menyinkronkan...';
+      await window.smptbAdmin.cloud.syncAll();
+      if (btn) btn.textContent = 'Sync Cloud';
+      renderAuthTable();
+    }
+
+    async function verifyAccess() {
+      const valid = window.smptbAdmin && window.smptbAdmin.verifyPageToken();
+      document.getElementById('unauthorizedBox')?.classList.toggle('hidden', valid);
+      document.getElementById('authorizedContent')?.classList.toggle('hidden', !valid);
+      document.getElementById('headerLogoutBtn')?.classList.toggle('hidden', !valid);
+
+      if (valid) {
+        const session = window.smptbAdmin.getSession();
+        const infoEl = document.getElementById('sessionInfoText');
+        if (infoEl && session) {
+          infoEl.textContent = `User: ${session.username} | IP: ${session.ip} | Token: ${session.token}`;
+        }
+        await window.smptbAdmin.cloud.syncAll();
+        renderAuthTable();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      verifyAccess();
+
+      document.getElementById('toggleCloudConfigBtn')?.addEventListener('click', () => {
+        document.getElementById('cloudConfigPanel')?.classList.toggle('hidden');
+      });
+
+      document.getElementById('saveCloudUrlBtn')?.addEventListener('click', async () => {
+        if (!window.smptbAdmin) return;
+        const input = document.getElementById('cloudUrlInput');
+        window.smptbAdmin.cloud.setUrl(input ? input.value : '');
+        const localSessions = JSON.parse(localStorage.getItem(window.smptbAdmin.keys.authSessions) || '[]');
+        await window.smptbAdmin.cloud.saveNode('auth_sessions', localSessions);
+        await syncNow();
+      });
+
+      document.getElementById('syncCloudBtn')?.addEventListener('click', syncNow);
+      document.getElementById('searchAuthInput')?.addEventListener('input', renderAuthTable);
+      document.getElementById('filterAuthStatus')?.addEventListener('change', renderAuthTable);
+      window.addEventListener('smptb-admin-auth-changed', verifyAccess);
+      window.addEventListener('storage', renderAuthTable);
+    });
+  </script>
+</body>
+</html>
