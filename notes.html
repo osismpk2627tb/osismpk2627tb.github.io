@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — NOTES</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="accessibility.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOPBAR POLOS TANPA LOGO -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+        <span>Admin</span>
+        <span class="text-slate-400">/</span>
+        <span class="text-blue-600 dark:text-blue-400">NOTES</span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+        <button type="button" onclick="window.smptbAdmin?.navigate('notes.html')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 text-white cursor-pointer">Notes</button>
+        <button type="button" onclick="window.smptbAdmin?.navigate('logs.html')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">Logs</button>
+        <button type="button" onclick="window.smptbAdmin?.navigate('logins.html')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">Logins</button>
+        <button id="headerLogoutBtn" type="button" onclick="window.smptbAdmin?.logout()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Logout</button>
+        <button id="openMenuBtn" type="button" aria-label="Buka Menu" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-8">
+    <div id="unauthorizedBox" class="hidden max-w-md mx-auto my-12 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4">
+      <p class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">Token Login Diperlukan</p>
+      <h1 class="text-lg font-extrabold text-slate-900 dark:text-white">Akses Halaman NOTES Terkunci</h1>
+      <p class="text-xs text-slate-600 dark:text-slate-300">Kamu harus login terlebih dahulu untuk mendapatkan token sesi sebelum membuka halaman ini.</p>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Kembali</a>
+        <button type="button" onclick="window.smptbAdmin?.openLoginModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">Login Admin</button>
+      </div>
+    </div>
+
+    <div id="authorizedContent" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Catatan Admin (Notes)</h1>
+          <p id="sessionInfoText" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">-</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="searchNoteInput" type="text" placeholder="Cari catatan..." class="px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-blue-600">
+          <select id="filterDivisionSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none">
+            <option value="ALL">Semua</option>
+            <option value="OSIS">OSIS</option>
+            <option value="MPK">MPK</option>
+            <option value="UMUM">Umum</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <form id="noteForm" class="md:col-span-1 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3.5 h-fit">
+          <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Tambah Catatan</h2>
+
+          <div class="space-y-1">
+            <label for="noteTitle" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Judul</label>
+            <input id="noteTitle" type="text" required placeholder="Judul catatan..." class="w-full px-3 py-2 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-600">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="space-y-1">
+              <label for="noteDivision" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Kategori</label>
+              <select id="noteDivision" class="w-full px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="OSIS">OSIS</option>
+                <option value="MPK">MPK</option>
+                <option value="UMUM">Umum</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label for="notePriority" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Status</label>
+              <select id="notePriority" class="w-full px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="Normal">Normal</option>
+                <option value="Penting">Penting</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="noteBody" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Isi Catatan</label>
+            <textarea id="noteBody" rows="4" required placeholder="Tulis catatan di sini..." class="w-full px-3 py-2 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-600"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2 px-4 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+            Simpan Notes
+          </button>
+        </form>
+
+        <div id="notesListContainer" class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function getNotes() {
+      try {
+        const key = window.smptbAdmin ? window.smptbAdmin.keys.notesData : 'smptb_admin_notes_data';
+        return JSON.parse(localStorage.getItem(key) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function saveNotes(list) {
+      const key = window.smptbAdmin ? window.smptbAdmin.keys.notesData : 'smptb_admin_notes_data';
+      localStorage.setItem(key, JSON.stringify(list));
+      if (window.smptbAdmin && window.smptbAdmin.cloud.isConfigured()) {
+        await window.smptbAdmin.cloud.saveNode('notes', list);
+      }
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('notesListContainer');
+      const query = (document.getElementById('searchNoteInput')?.value || '').toLowerCase();
+      const divFilter = document.getElementById('filterDivisionSelect')?.value || 'ALL';
+      if (!container) return;
+
+      const filtered = getNotes().filter((n) => {
+        const matchDiv = divFilter === 'ALL' || n.division === divFilter;
+        const matchQuery = !query || n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query);
+        return matchDiv && matchQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="sm:col-span-2 p-6 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+            Belum ada catatan tersimpan.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((note) => `
+        <article class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase">
+              <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${note.division}</span>
+              <span class="text-blue-600 dark:text-blue-400">${note.priority}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">${note.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">${note.body}</p>
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-400">
+            <span>${note.createdAt}</span>
+            <button type="button" onclick="deleteNote('${note.id}')" class="font-bold text-red-600 dark:text-red-400 hover:underline cursor-pointer">Hapus</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function deleteNote(id) {
+      const list = getNotes();
+      const target = list.find((item) => item.id === id);
+      await saveNotes(list.filter((item) => item.id !== id));
+      renderNotes();
+      if (window.smptbAdmin && target) {
+        await window.smptbAdmin.recordActivityLog('Notes', 'Hapus Catatan', `Menghapus "${target.title}"`);
+      }
+    }
+
+    async function verifyAccess() {
+      const valid = window.smptbAdmin && window.smptbAdmin.verifyPageToken();
+      document.getElementById('unauthorizedBox')?.classList.toggle('hidden', valid);
+      document.getElementById('authorizedContent')?.classList.toggle('hidden', !valid);
+      document.getElementById('headerLogoutBtn')?.classList.toggle('hidden', !valid);
+
+      if (valid) {
+        const session = window.smptbAdmin.getSession();
+        const infoEl = document.getElementById('sessionInfoText');
+        if (infoEl && session) {
+          infoEl.textContent = `User: ${session.username} | IP: ${session.ip} | Token: ${session.token}`;
+        }
+        await window.smptbAdmin.cloud.syncAll();
+        renderNotes();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      verifyAccess();
+
+      document.getElementById('noteForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const titleEl = document.getElementById('noteTitle');
+        const divEl = document.getElementById('noteDivision');
+        const prioEl = document.getElementById('notePriority');
+        const bodyEl = document.getElementById('noteBody');
+
+        const newNote = {
+          id: Date.now().toString(),
+          title: titleEl.value.trim(),
+          division: divEl.value,
+          priority: prioEl.value,
+          body: bodyEl.value.trim(),
+          createdAt: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        };
+
+        const list = getNotes();
+        list.unshift(newNote);
+        await saveNotes(list);
+        renderNotes();
+
+        if (window.smptbAdmin) {
+          await window.smptbAdmin.recordActivityLog('Notes', 'Tambah Catatan', `Menambah catatan "${newNote.title}"`);
+        }
+
+        titleEl.value = '';
+        bodyEl.value = '';
+      });
+
+      document.getElementById('searchNoteInput')?.addEventListener('input', renderNotes);
+      document.getElementById('filterDivisionSelect')?.addEventListener('change', renderNotes);
+      window.addEventListener('smptb-admin-auth-changed', verifyAccess);
+      window.addEventListener('storage', renderNotes);
+    });
+  </script>
+</body>
+</html>
