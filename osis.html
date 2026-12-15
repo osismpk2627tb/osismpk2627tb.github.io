@@ -21,32 +21,78 @@
 
     /* Kartu Pengurus Inti */
     .inti-card {
-      box-shadow: 0 8px 26px -8px rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 12px 28px -6px rgba(15, 23, 42, 0.14),
+        0 4px 10px -2px rgba(15, 23, 42, 0.08),
+        0 0 26px 0px rgba(37, 99, 235, 0.24);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .dark .inti-card {
+      box-shadow:
+        0 14px 32px -6px rgba(0, 0, 0, 0.72),
+        0 4px 12px -2px rgba(0, 0, 0, 0.5),
+        0 0 30px 0px rgba(59, 130, 246, 0.28);
     }
     .inti-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 38px -10px rgba(37, 99, 235, 0.26);
+      box-shadow:
+        0 22px 42px -8px rgba(15, 23, 42, 0.2),
+        0 0 38px 3px rgba(37, 99, 235, 0.42);
+    }
+    .dark .inti-card:hover {
+      box-shadow:
+        0 22px 44px -8px rgba(0, 0, 0, 0.82),
+        0 0 42px 3px rgba(96, 165, 250, 0.45);
     }
 
     /* Kartu Utama Ketua Umum */
     .ketum-card {
-      box-shadow: 0 14px 36px -8px rgba(37, 99, 235, 0.28);
+      box-shadow:
+        0 18px 40px -8px rgba(15, 23, 42, 0.24),
+        0 0 36px 2px rgba(37, 99, 235, 0.44);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .dark .ketum-card {
+      box-shadow:
+        0 20px 44px -8px rgba(0, 0, 0, 0.8),
+        0 0 42px 3px rgba(59, 130, 246, 0.5);
     }
     .ketum-card:hover {
       transform: translateY(-7px);
-      box-shadow: 0 24px 46px -8px rgba(37, 99, 235, 0.42);
+      box-shadow:
+        0 26px 50px -8px rgba(15, 23, 42, 0.3),
+        0 0 50px 5px rgba(37, 99, 235, 0.6);
+    }
+    .dark .ketum-card:hover {
+      box-shadow:
+        0 26px 52px -8px rgba(0, 0, 0, 0.88),
+        0 0 54px 5px rgba(96, 165, 250, 0.62);
     }
 
     /* Kartu Sekbid */
     .sekbid-card {
-      box-shadow: 0 6px 22px -6px rgba(15, 23, 42, 0.06);
+      box-shadow:
+        0 12px 28px -6px rgba(15, 23, 42, 0.14),
+        0 4px 10px -2px rgba(15, 23, 42, 0.08),
+        0 0 26px 0px rgba(37, 99, 235, 0.22);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .dark .sekbid-card {
+      box-shadow:
+        0 14px 32px -6px rgba(0, 0, 0, 0.72),
+        0 4px 12px -2px rgba(0, 0, 0, 0.5),
+        0 0 28px 0px rgba(59, 130, 246, 0.26);
     }
     .sekbid-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 18px 34px -8px rgba(37, 99, 235, 0.2);
+      box-shadow:
+        0 20px 38px -8px rgba(15, 23, 42, 0.2),
+        0 0 38px 3px rgba(37, 99, 235, 0.4);
+    }
+    .dark .sekbid-card:hover {
+      box-shadow:
+        0 20px 42px -8px rgba(0, 0, 0, 0.82),
+        0 0 42px 3px rgba(96, 165, 250, 0.42);
     }
 
     @keyframes fadeUp {
@@ -134,7 +180,6 @@
             <div class="space-y-3.5 max-w-2xl">
               <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400">
                 <span class="w-6 h-[2px] bg-blue-600 dark:bg-blue-400"></span>
-                <span>Kabinet &amp; Kepengurusan</span>
               </div>
               <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
                 Struktur <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-sky-400">OSIS Taruna Bakti</span>
@@ -146,12 +191,7 @@
               <div class="flex flex-wrap items-center gap-2.5 pt-2">
                 <a href="#pengurus-inti"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm shadow-blue-600/20 transition">
-                  <span>Pengurus Inti</span>
-                  <span>↓</span>
-                </a>
-                <a href="#daftar-sekbid"
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-extrabold border border-slate-200 dark:border-slate-700 transition">
-                  <span>Jelajahi 8 Sekbid</span>
+                  <span>Jelajahi!</span>
                   <span>↓</span>
                 </a>
               </div>
@@ -169,7 +209,7 @@
               </div>
               <div class="p-3.5 rounded-2xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-900/60">
                 <p class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400">26/27</p>
-                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Tahun Bakti</p>
+                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Tahun Organisasi</p>
               </div>
             </div>
           </div>
@@ -377,10 +417,10 @@
       <section id="daftar-sekbid" aria-labelledby="judulSekbid" class="animate-fade-up delay-200 space-y-8 scroll-mt-24">
         <div class="space-y-1.5">
           <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400">
-            8 Pilar Program Kerja
+           ---
           </span>
           <h2 id="judulSekbid" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Seksi Bidang <span class="text-blue-600 dark:text-blue-400">OSIS</span>
+            Sekbid <span class="text-blue-600 dark:text-blue-400">OSIS</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl">
             Pilih salah satu Sekbid untuk membuka halaman khusus anggota dan program kerjanya.
