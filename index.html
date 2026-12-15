@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OSIS/MPK SMP Taruna Bakti - 2025-2026</title>
+  <title>OSIS/MPK SMP Taruna Bakti - 2026-2027</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
@@ -18,6 +18,156 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ================= MOVING GLOWING BACKGROUND ================= */
+    #movingGlowBg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #movingGlowBg ~ main,
+    #movingGlowBg ~ footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bg-glow-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      will-change: transform, opacity;
+      transition: background 0.45s ease, opacity 0.45s ease;
+    }
+
+    /* Orb 1: Biru OSIS */
+    .bg-glow-orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -8%;
+      left: -6%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.26) 0%, rgba(59, 130, 246, 0.08) 55%, transparent 75%);
+      animation: glowDrift1 16s ease-in-out infinite;
+    }
+    .dark .bg-glow-orb-1 {
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.30) 0%, rgba(37, 99, 235, 0.10) 55%, transparent 75%);
+    }
+
+    /* Orb 2: Merah MPK */
+    .bg-glow-orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 12%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.24) 0%, rgba(244, 63, 94, 0.08) 55%, transparent 75%);
+      animation: glowDrift2 19s ease-in-out infinite;
+    }
+    .dark .bg-glow-orb-2 {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.28) 0%, rgba(220, 38, 38, 0.10) 55%, transparent 75%);
+    }
+
+    /* Orb 3: Biru Langit / Indigo */
+    .bg-glow-orb-3 {
+      width: 400px;
+      height: 400px;
+      bottom: 6%;
+      left: 8%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(99, 102, 241, 0.07) 55%, transparent 75%);
+      animation: glowDrift3 21s ease-in-out infinite;
+    }
+    .dark .bg-glow-orb-3 {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.09) 55%, transparent 75%);
+    }
+
+    /* Orb 4: Merah / Rose */
+    .bg-glow-orb-4 {
+      width: 380px;
+      height: 380px;
+      bottom: -6%;
+      right: 12%;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.21) 0%, rgba(251, 113, 133, 0.07) 55%, transparent 75%);
+      animation: glowDrift4 18s ease-in-out infinite;
+    }
+    .dark .bg-glow-orb-4 {
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.25) 0%, rgba(225, 29, 72, 0.09) 55%, transparent 75%);
+    }
+
+    @media (max-width: 640px) {
+      .bg-glow-orb {
+        width: 280px;
+        height: 280px;
+        filter: blur(65px);
+      }
+    }
+
+    /* Partikel Cahaya Kecil Mengambang */
+    .bg-glow-spark {
+      position: absolute;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .bg-glow-spark.is-blue {
+      background-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 0 14px 3px rgba(37, 99, 235, 0.45);
+    }
+    .dark .bg-glow-spark.is-blue {
+      background-color: rgba(96, 165, 250, 0.72);
+      box-shadow: 0 0 16px 4px rgba(59, 130, 246, 0.55);
+    }
+    .bg-glow-spark.is-red {
+      background-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 14px 3px rgba(220, 38, 38, 0.45);
+    }
+    .dark .bg-glow-spark.is-red {
+      background-color: rgba(248, 113, 113, 0.72);
+      box-shadow: 0 0 16px 4px rgba(239, 68, 68, 0.55);
+    }
+
+    @keyframes glowDrift1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      33% { transform: translate3d(18vw, 14vh, 0) scale(1.12); opacity: 1; }
+      66% { transform: translate3d(8vw, 28vh, 0) scale(0.94); opacity: 0.78; }
+    }
+    @keyframes glowDrift2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.82; }
+      33% { transform: translate3d(-16vw, 18vh, 0) scale(1.1); opacity: 1; }
+      66% { transform: translate3d(-24vw, -6vh, 0) scale(0.92); opacity: 0.75; }
+    }
+    @keyframes glowDrift3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+      50% { transform: translate3d(22vw, -20vh, 0) scale(1.15); opacity: 1; }
+    }
+    @keyframes glowDrift4 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+      50% { transform: translate3d(-20vw, -22vh, 0) scale(1.14); opacity: 1; }
+    }
+    @keyframes sparkFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
+      50% { transform: translate3d(22px, -44px, 0) scale(1.25); opacity: 0.9; }
+    }
+
+    /* Sinkronisasi Glow Background saat Hover OSIS (Biru) */
+    body.theme-hover-osis .bg-glow-orb-2,
+    body.theme-hover-osis .bg-glow-orb-4 {
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, rgba(56, 189, 248, 0.10) 55%, transparent 75%) !important;
+    }
+    body.theme-hover-osis .bg-glow-spark.is-red {
+      background-color: rgba(59, 130, 246, 0.65) !important;
+      box-shadow: 0 0 16px 4px rgba(37, 99, 235, 0.55) !important;
+    }
+
+    /* Sinkronisasi Glow Background saat Hover MPK (Merah) */
+    body.theme-hover-mpk .bg-glow-orb-1,
+    body.theme-hover-mpk .bg-glow-orb-3 {
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.30) 0%, rgba(244, 63, 94, 0.10) 55%, transparent 75%) !important;
+    }
+    body.theme-hover-mpk .bg-glow-spark.is-blue {
+      background-color: rgba(239, 68, 68, 0.65) !important;
+      box-shadow: 0 0 16px 4px rgba(220, 38, 38, 0.55) !important;
     }
 
     /* Pola Titik Latar */
@@ -317,6 +467,22 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
 
+  <!-- BACKGROUND GLOWING BERGERAK -->
+  <div id="movingGlowBg" aria-hidden="true">
+    <div class="bg-glow-orb bg-glow-orb-1"></div>
+    <div class="bg-glow-orb bg-glow-orb-2"></div>
+    <div class="bg-glow-orb bg-glow-orb-3"></div>
+    <div class="bg-glow-orb bg-glow-orb-4"></div>
+
+    <!-- Partikel Cahaya Kecil -->
+    <span class="bg-glow-spark is-blue w-2 h-2" style="top: 18%; left: 16%; animation: sparkFloat 7s ease-in-out infinite;"></span>
+    <span class="bg-glow-spark is-red w-2.5 h-2.5" style="top: 28%; right: 18%; animation: sparkFloat 8.5s ease-in-out 1.2s infinite;"></span>
+    <span class="bg-glow-spark is-blue w-1.5 h-1.5" style="top: 52%; left: 10%; animation: sparkFloat 6.5s ease-in-out 2.4s infinite;"></span>
+    <span class="bg-glow-spark is-red w-2 h-2" style="top: 64%; right: 14%; animation: sparkFloat 9s ease-in-out 0.8s infinite;"></span>
+    <span class="bg-glow-spark is-blue w-2.5 h-2.5" style="top: 78%; left: 26%; animation: sparkFloat 7.8s ease-in-out 1.8s infinite;"></span>
+    <span class="bg-glow-spark is-red w-1.5 h-1.5" style="top: 42%; right: 32%; animation: sparkFloat 6.8s ease-in-out 3s infinite;"></span>
+  </div>
+
   <!-- EFEK GLOW SOLID DI SISI KIRI & KANAN LAYAR -->
   <div id="screenSideGlow" aria-hidden="true"></div>
 
@@ -413,7 +579,7 @@
             <div class="accent-soft-bg inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-white/85 dark:bg-slate-900/85 backdrop-blur-md text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
               <span class="accent-bg w-2 h-2 rounded-full bg-blue-600"></span>
               <span class="accent-bg w-2 h-2 rounded-full bg-red-600 -ml-1"></span>
-              <span>MASA JABATAN 2025-2026</span>
+              <span>MASA JABATAN 2026-2027</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)] dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
@@ -1027,7 +1193,7 @@
       <div class="px-6 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
         <div>
           <span id="kegiatanModalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-blue-600">
-            2025-2026 • OSIS/MPK
+            2026-2027 • OSIS/MPK
           </span>
           <h3 id="kegiatanModalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">
             Judul Kegiatan
@@ -1430,7 +1596,7 @@
     const kCard = document.getElementById('kegiatanCard');
 
     function openKegiatanModal(namaKegiatan) {
-      const info = KEGIATAN_DETAIL[namaKegiatan] || { color: 'blue', desc: 'Program dan kegiatan resmi OSIS/MPK SMP Taruna Bakti tahun ajaran 2025-2026.' };
+      const info = KEGIATAN_DETAIL[namaKegiatan] || { color: 'blue', desc: 'Program dan kegiatan resmi OSIS/MPK SMP Taruna Bakti tahun ajaran 2026-2027.' };
       const isRed = info.color === 'red';
 
       document.getElementById('kegiatanModalTitle').textContent = namaKegiatan;
