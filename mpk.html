@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struktur &amp; Pengurus MPK — SMP Taruna Bakti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="accessibility.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(220, 38, 38, 0.15) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(rgba(248, 113, 113, 0.13) 1px, transparent 1px);
+    }
+
+    /* Kartu Pengurus Inti */
+    .inti-card {
+      box-shadow:
+        0 12px 28px -6px rgba(15, 23, 42, 0.14),
+        0 4px 10px -2px rgba(15, 23, 42, 0.08),
+        0 0 26px 0px rgba(220, 38, 38, 0.24);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .dark .inti-card {
+      box-shadow:
+        0 14px 32px -6px rgba(0, 0, 0, 0.72),
+        0 4px 12px -2px rgba(0, 0, 0, 0.5),
+        0 0 30px 0px rgba(239, 68, 68, 0.28);
+    }
+    .inti-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 22px 42px -8px rgba(15, 23, 42, 0.2),
+        0 0 38px 3px rgba(220, 38, 38, 0.42);
+    }
+    .dark .inti-card:hover {
+      box-shadow:
+        0 22px 44px -8px rgba(0, 0, 0, 0.82),
+        0 0 42px 3px rgba(248, 113, 113, 0.45);
+    }
+
+    /* Kartu Utama Ketua Umum MPK */
+    .ketum-card {
+      box-shadow:
+        0 18px 40px -8px rgba(15, 23, 42, 0.24),
+        0 0 36px 2px rgba(220, 38, 38, 0.44);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .dark .ketum-card {
+      box-shadow:
+        0 20px 44px -8px rgba(0, 0, 0, 0.8),
+        0 0 42px 3px rgba(239, 68, 68, 0.5);
+    }
+    .ketum-card:hover {
+      transform: translateY(-7px);
+      box-shadow:
+        0 26px 50px -8px rgba(15, 23, 42, 0.3),
+        0 0 50px 5px rgba(220, 38, 38, 0.6);
+    }
+    .dark .ketum-card:hover {
+      box-shadow:
+        0 26px 52px -8px rgba(0, 0, 0, 0.88),
+        0 0 54px 5px rgba(248, 113, 113, 0.62);
+    }
+
+    /* Kartu Komisi MPK */
+    .komisi-card {
+      box-shadow:
+        0 12px 28px -6px rgba(15, 23, 42, 0.14),
+        0 4px 10px -2px rgba(15, 23, 42, 0.08),
+        0 0 26px 0px rgba(220, 38, 38, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .dark .komisi-card {
+      box-shadow:
+        0 14px 32px -6px rgba(0, 0, 0, 0.72),
+        0 4px 12px -2px rgba(0, 0, 0, 0.5),
+        0 0 28px 0px rgba(239, 68, 68, 0.26);
+    }
+    .komisi-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 20px 38px -8px rgba(15, 23, 42, 0.2),
+        0 0 38px 3px rgba(220, 38, 38, 0.4);
+    }
+    .dark .komisi-card:hover {
+      box-shadow:
+        0 20px 42px -8px rgba(0, 0, 0, 0.82),
+        0 0 42px 3px rgba(248, 113, 113, 0.42);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-100 { animation-delay: 0.08s; }
+    .delay-200 { animation-delay: 0.16s; }
+
+    html.reduce-motion * { animation: none !important; transition: none !important; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-red-600 selection:text-white">
+
+  <!-- NAVBAR MERAH -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b-2 border-red-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-xl bg-red-600 text-white border border-red-500 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img src="https://placehold.co/40x40/dc2626/ffffff?text=MPK" alt="Logo MPK" class="w-full h-full object-cover">
+        </a>
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center flex-wrap">
+          <a href="index.html" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">OSIS/MPK</a>
+          <span class="mx-1.5 text-slate-300 dark:text-slate-700">/</span>
+          <a href="https://smp.tarunabakti.sch.id/" target="_blank" rel="noopener noreferrer"
+             class="text-red-600 dark:text-red-400 hover:underline underline-offset-4">
+            Taruna Bakti
+          </a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button type="button" onclick="goBackPage('index-mpk.html')"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-slate-800 transition cursor-pointer">
+          <span>←</span>
+          <span>Portal MPK</span>
+        </button>
+
+        <a href="index-osis.html"
+           class="hidden md:inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200/80 dark:border-blue-900/60 hover:bg-blue-100 dark:hover:bg-blue-950 transition">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <span>Pindah ke OSIS</span>
+        </a>
+
+        <button id="openMenuBtn" type="button" aria-label="Buka Menu dan Accessibility"
+                class="w-10 h-10 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white flex items-center justify-center shadow-sm shadow-red-600/25 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 relative overflow-hidden">
+    <div aria-hidden="true" class="absolute inset-x-0 top-0 h-96 bg-grid-pattern pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+    <div aria-hidden="true" class="absolute -top-24 right-1/4 w-[480px] h-[260px] rounded-full bg-red-500/12 dark:bg-red-500/15 blur-3xl pointer-events-none"></div>
+    <div aria-hidden="true" class="absolute top-32 -left-20 w-[340px] h-[240px] rounded-full bg-rose-500/10 dark:bg-rose-500/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
+
+      <!-- ================= HERO BANNER ================= -->
+      <section class="animate-fade-up space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goBackPage('index-mpk.html')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-red-500 hover:text-red-600 dark:hover:text-red-400 shadow-2xs transition cursor-pointer">
+            <span>←</span>
+            <span>Kembali ke Portal MPK</span>
+          </button>
+
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 border border-red-200 dark:border-red-800/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 dark:bg-red-400"></span>
+            MASA JABATAN 2026–2027
+          </span>
+        </div>
+
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+          <div aria-hidden="true" class="absolute -right-12 -bottom-12 w-52 h-52 rounded-full bg-red-600/5 dark:bg-red-500/10 pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400">
+                <span class="w-6 h-[2px] bg-red-600 dark:bg-red-400"></span>
+
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                Struktur <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-rose-600 dark:from-red-400 dark:to-rose-400">MPK Taruna Bakti</span>
+              </h1>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Kenali jajaran Pengurus Inti serta lima Komisi MPK yang mengawal aspirasi siswa, pengawasan, serta evaluasi program kerja di SMP Taruna Bakti.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <a href="#pengurus-inti-mpk"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-sm shadow-red-600/20 transition">
+                  <span>Jelajahi!</span>
+                  <span>↓</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Statistik Mini -->
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 shrink-0 lg:w-48">
+              <div class="p-3.5 rounded-2xl bg-red-50/80 dark:bg-red-950/40 border border-red-200/80 dark:border-red-900/60">
+                <p class="text-xl sm:text-2xl font-extrabold text-red-600 dark:text-red-400">7</p>
+                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Pengurus Inti</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60">
+                <p class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400">5</p>
+                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Komisi MPK</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200/80 dark:border-orange-900/60">
+                <p class="text-xl sm:text-2xl font-extrabold text-orange-600 dark:text-orange-400">26/27</p>
+                <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Tahun Bakti</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 1: PENGURUS INTI MPK ================= -->
+      <section id="pengurus-inti-mpk" aria-labelledby="judulPengurusIntiMpk" class="animate-fade-up delay-100 space-y-10 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400">
+              Pimpinan Majelis
+            </span>
+            <h2 id="judulPengurusIntiMpk" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Pengurus Inti <span class="text-red-600 dark:text-red-400">MPK</span>
+            </h2>
+          </div>
+
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/80 text-xs font-bold text-red-700 dark:text-red-300 self-start sm:self-auto">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/>
+            </svg>
+            <span>Klik kartu Ketua untuk detail tugas</span>
+          </span>
+        </div>
+
+        <!-- BARIS 1: PODIUM 3 KETUA MPK (DENGAN POP-UP DESKRIPSI) -->
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-2">
+
+          <!-- KETUA 1 MPK (Index 1) -->
+          <button type="button" onclick="openIntiModal(1)"
+                  class="inti-card order-2 md:order-1 group text-left rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500 p-4 flex flex-col cursor-pointer">
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-red-700 mb-4 relative">
+              <img src="https://placehold.co/380x500/b91c1c/ffffff?text=Ketua+1+MPK"
+                   alt="Ketua 1 MPK"
+                   class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-600 text-white shadow-sm">
+                Ketua 1
+              </span>
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                ↗
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+                Nama Ketua 1 MPK
+              </h3>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-bold text-slate-400 dark:text-slate-500">VIII-A</span>
+                <span class="text-[11px] font-bold text-red-600 dark:text-red-400 group-hover:underline">Lihat profil →</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- KETUA UMUM MPK (Index 0 - Spotlight Podium Tengah) -->
+          <button type="button" onclick="openIntiModal(0)"
+                  class="ketum-card order-1 md:order-2 md:-translate-y-4 group text-left rounded-3xl bg-gradient-to-b from-red-600 via-red-700 to-rose-800 text-white border-2 border-red-400/70 p-4 sm:p-5 flex flex-col cursor-pointer relative overflow-hidden">
+            <div aria-hidden="true" class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none"></div>
+
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-red-900 mb-4 relative ring-2 ring-white/25">
+              <img src="https://placehold.co/400x520/991b1b/ffffff?text=Ketua+Umum+MPK"
+                   alt="Ketua Umum MPK"
+                   class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-red-700 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                Ketua Umum
+              </span>
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm font-bold">
+                ↗
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">
+                Nama Ketua Umum MPK
+              </h3>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-bold text-red-200">VIII-A</span>
+                <span class="text-[11px] font-extrabold text-white bg-white/15 px-2.5 py-0.5 rounded-full group-hover:bg-white group-hover:text-red-700 transition-colors">
+                  Lihat profil →
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- KETUA 2 MPK (Index 2) -->
+          <button type="button" onclick="openIntiModal(2)"
+                  class="inti-card order-3 group text-left rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500 p-4 flex flex-col cursor-pointer">
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-red-700 mb-4 relative">
+              <img src="https://placehold.co/380x500/b91c1c/ffffff?text=Ketua+2+MPK"
+                   alt="Ketua 2 MPK"
+                   class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-600 text-white shadow-sm">
+                Ketua 2
+              </span>
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                ↗
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+                Nama Ketua 2 MPK
+              </h3>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-bold text-slate-400 dark:text-slate-500">VIII-B</span>
+                <span class="text-[11px] font-bold text-red-600 dark:text-red-400 group-hover:underline">Lihat profil →</span>
+              </div>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- BARIS 2: SEKRETARIS & BENDAHARA MPK (TANPA DESKRIPSI & TANPA POP-UP) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+          <!-- SEKRETARIS 1 MPK -->
+          <article class="inti-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col">
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-rose-700 mb-3.5 relative">
+              <img src="https://placehold.co/360x480/be123c/ffffff?text=Sekretaris+1"
+                   alt="Sekretaris 1 MPK"
+                   class="w-full h-full object-cover object-top">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600 text-white shadow-sm">
+                Sekretaris 1
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                Nama Sekretaris 1 MPK
+              </h3>
+              <p class="text-xs font-bold text-slate-400 dark:text-slate-500 pt-0.5">VIII-A</p>
+            </div>
+          </article>
+
+          <!-- SEKRETARIS 2 MPK -->
+          <article class="inti-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col">
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-rose-700 mb-3.5 relative">
+              <img src="https://placehold.co/360x480/be123c/ffffff?text=Sekretaris+2"
+                   alt="Sekretaris 2 MPK"
+                   class="w-full h-full object-cover object-top">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600 text-white shadow-sm">
+                Sekretaris 2
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                Nama Sekretaris 2 MPK
+              </h3>
+              <p class="text-xs font-bold text-slate-400 dark:text-slate-500 pt-0.5">VIII-B</p>
+            </div>
+          </article>
+
+          <!-- BENDAHARA 1 MPK -->
+          <article class="inti-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col">
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-red-800 mb-3.5 relative">
+              <img src="https://placehold.co/360x480/9f1239/ffffff?text=Bendahara+1"
+                   alt="Bendahara 1 MPK"
+                   class="w-full h-full object-cover object-top">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-700 text-white shadow-sm">
+                Bendahara 1
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                Nama Bendahara 1 MPK
+              </h3>
+              <p class="text-xs font-bold text-slate-400 dark:text-slate-500 pt-0.5">VIII-A</p>
+            </div>
+          </article>
+
+          <!-- BENDAHARA 2 MPK -->
+          <article class="inti-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col">
+            <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-red-800 mb-3.5 relative">
+              <img src="https://placehold.co/360x480/9f1239/ffffff?text=Bendahara+2"
+                   alt="Bendahara 2 MPK"
+                   class="w-full h-full object-cover object-top">
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-700 text-white shadow-sm">
+                Bendahara 2
+              </span>
+            </div>
+
+            <div class="space-y-1 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                Nama Bendahara 2 MPK
+              </h3>
+              <p class="text-xs font-bold text-slate-400 dark:text-slate-500 pt-0.5">VII-A</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: KOMISI MPK A – E ================= -->
+      <section id="daftar-komisi-mpk" aria-labelledby="judulKomisiMpk" class="animate-fade-up delay-200 space-y-8 scroll-mt-24">
+        <div class="space-y-1.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-red-600 dark:text-red-400">
+
+          </span>
+          <h2 id="judulKomisiMpk" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Komisi <span class="text-red-600 dark:text-red-400">MPK</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl">
+            Pilih salah satu Komisi untuk membuka halaman khusus anggota dan tugas pengawasannya.
+          </p>
+        </div>
+
+        <!-- GRID KOMISI A - E -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- KOMISI A -->
+          <a href="komisi-a.html"
+             class="komisi-card group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-600 p-6 flex flex-col justify-between gap-8 min-h-[195px]">
+            <!-- Placeholder Foto Komisi A (ganti src dengan foto/logo nanti) -->
+            <img src="https://placehold.co/600x400/cbd5e1/475569?text=Foto+Komisi+A"
+                 alt="Foto Komisi A"
+                 class="absolute inset-0 w-full h-full object-cover opacity-15 dark:opacity-20 group-hover:opacity-25 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none">
+
+            <div class="relative z-10 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300">
+                Komisi A
+              </span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
+                Mengawasi Anggaran Setiap Kegiatan OSIS
+              </h3>
+            </div>
+
+            <div class="relative z-10 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-red-600 dark:text-red-400">
+              <span>Buka Halaman Komisi</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- KOMISI B -->
+          <a href="komisi-b.html"
+             class="komisi-card group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-600 p-6 flex flex-col justify-between gap-8 min-h-[195px]">
+            <!-- Placeholder Foto Komisi B (ganti src dengan foto/logo nanti) -->
+            <img src="https://placehold.co/600x400/cbd5e1/475569?text=Foto+Komisi+B"
+                 alt="Foto Komisi B"
+                 class="absolute inset-0 w-full h-full object-cover opacity-15 dark:opacity-20 group-hover:opacity-25 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none">
+
+            <div class="relative z-10 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+                Komisi B
+              </span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors leading-snug">
+                Mengawasi Akademik Anggota OSIS
+              </h3>
+            </div>
+
+            <div class="relative z-10 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-rose-600 dark:text-rose-400">
+              <span>Buka Halaman Komisi</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- KOMISI C -->
+          <a href="komisi-c.html"
+             class="komisi-card group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-600 p-6 flex flex-col justify-between gap-8 min-h-[195px]">
+            <!-- Placeholder Foto Komisi C (ganti src dengan foto/logo nanti) -->
+            <img src="https://placehold.co/600x400/cbd5e1/475569?text=Foto+Komisi+C"
+                 alt="Foto Komisi C"
+                 class="absolute inset-0 w-full h-full object-cover opacity-15 dark:opacity-20 group-hover:opacity-25 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none">
+
+            <div class="relative z-10 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300">
+                Komisi C
+              </span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
+                Mengawasi Sekbid OSIS
+              </h3>
+            </div>
+
+            <div class="relative z-10 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-red-600 dark:text-red-400">
+              <span>Buka Halaman Komisi</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- KOMISI D -->
+          <a href="komisi-d.html"
+             class="komisi-card group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-600 p-6 flex flex-col justify-between gap-8 min-h-[195px]">
+            <!-- Placeholder Foto Komisi D (ganti src dengan foto/logo nanti) -->
+            <img src="https://placehold.co/600x400/cbd5e1/475569?text=Foto+Komisi+D"
+                 alt="Foto Komisi D"
+                 class="absolute inset-0 w-full h-full object-cover opacity-15 dark:opacity-20 group-hover:opacity-25 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none">
+
+            <div class="relative z-10 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+                Komisi D
+              </span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors leading-snug">
+                Hubungan Masyarakat
+              </h3>
+            </div>
+
+            <div class="relative z-10 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-rose-600 dark:text-rose-400">
+              <span>Buka Halaman Komisi</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- KOMISI E -->
+          <a href="komisi-e.html"
+             class="komisi-card group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-600 p-6 flex flex-col justify-between gap-8 min-h-[195px]">
+            <!-- Placeholder Foto Komisi E (ganti src dengan foto/logo nanti) -->
+            <img src="https://placehold.co/600x400/cbd5e1/475569?text=Foto+Komisi+E"
+                 alt="Foto Komisi E"
+                 class="absolute inset-0 w-full h-full object-cover opacity-15 dark:opacity-20 group-hover:opacity-25 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none">
+
+            <div class="relative z-10 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300">
+                Komisi E
+              </span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
+                Mengevaluasi Setiap Kegiatan OSIS
+              </h3>
+            </div>
+
+            <div class="relative z-10 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-extrabold text-red-600 dark:text-red-400">
+              <span>Buka Halaman Komisi</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER MERAH -->
+  <footer class="bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-t-2 border-red-600">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 MPK SMP Taruna Bakti. All Rights Reserved.</p>
+      <p>Website By <span class="font-bold text-red-600 dark:text-red-400">Sekbid 8</span></p>
+    </div>
+  </footer>
+
+  <!-- ================= POP-UP MODAL DESKRIPSI KETUA MPK (KHUSUS KETUA UMUM, KETUA 1, KETUA 2) ================= -->
+  <div id="intiDetailModal" role="dialog" aria-modal="true" aria-labelledby="intiModalName" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="intiModalBackdrop" onclick="closeIntiModal()" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <div id="intiModalCard" class="relative z-10 w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
+      <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-rose-600 to-orange-500 shrink-0"></div>
+
+      <!-- Header Modal -->
+      <div class="px-6 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">
+          Profil Pimpinan MPK
+        </span>
+        <button type="button" onclick="closeIntiModal()" aria-label="Tutup pop-up profil"
+                class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/60 text-slate-500 hover:text-red-600 flex items-center justify-center transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-6 sm:p-7 overflow-y-auto space-y-5 flex-1 min-h-0">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <div class="w-28 sm:w-32 aspect-[3/4] rounded-2xl overflow-hidden bg-red-700 border-2 border-red-200 dark:border-red-800 shrink-0 shadow-md">
+            <img id="intiModalPhoto" src="" alt="" class="w-full h-full object-cover object-top">
+          </div>
+
+          <div class="text-center sm:text-left space-y-2 flex-1">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span id="intiModalRole" class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-600 text-white">
+                Ketua Umum
+              </span>
+              <span id="intiModalClass" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                VIII-A
+              </span>
+            </div>
+
+            <h3 id="intiModalName" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">
+              Nama Ketua MPK
+            </h3>
+
+            <p id="intiModalSummary" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+              Deskripsi tugas ketua MPK.
+            </p>
+          </div>
+        </div>
+
+        <!-- Daftar Tanggung Jawab Utama -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">
+            Tugas &amp; Tanggung Jawab Utama
+          </p>
+          <ul id="intiModalTasks" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Navigasi Antar Ketua MPK -->
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="navigateIntiModal(-1)"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-red-500 hover:text-red-600 transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+          <button type="button" onclick="navigateIntiModal(1)"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-red-500 hover:text-red-600 transition cursor-pointer">
+            Berikutnya →
+          </button>
+        </div>
+
+        <button type="button" onclick="closeIntiModal()"
+                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-red-600 hover:bg-red-700 text-white shadow-xs transition cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KETUA_MPK_DATA = [
+      {
+        role: 'Ketua Umum',
+        name: 'Nama Ketua Umum MPK',
+        kelas: 'VIII-A',
+        photo: 'https://placehold.co/400x520/991b1b/ffffff?text=Ketua+Umum+MPK',
+        summary: 'Pimpinan tertinggi Majelis Perwakilan Kelas SMP Taruna Bakti yang memimpin jalannya sidang pleno, menampung aspirasi seluruh perwakilan kelas, serta mengoordinasikan fungsi pengawasan terhadap kinerja OSIS.',
+        tasks: [
+          'Memimpin rapat pleno MPK dan musyawarah perwakilan kelas.',
+          'Mengoordinasikan seluruh komisi MPK dalam menyalurkan aspirasi siswa kepada pihak sekolah.',
+          'Mengawal evaluasi program kerja OSIS agar berjalan sesuai AD/ART dan tata tertib sekolah.'
+        ]
+      },
+      {
+        role: 'Ketua 1',
+        name: 'Nama Ketua 1 MPK',
+        kelas: 'VIII-A',
+        photo: 'https://placehold.co/380x500/b91c1c/ffffff?text=Ketua+1+MPK',
+        summary: 'Mendampingi Ketua Umum MPK dalam mengatur koordinasi internal antar komisi serta memastikan penjaringan aspirasi dari perwakilan kelas berjalan aktif dan tepat sasaran.',
+        tasks: [
+          'Mengoordinasikan kerja Komisi dalam menghimpun dan menyaring aspirasi siswa.',
+          'Membantu Ketua Umum memimpin rapat evaluasi bersama pengurus OSIS.',
+          'Menggantikan tugas Ketua Umum MPK apabila berhalangan hadir.'
+        ]
+      },
+      {
+        role: 'Ketua 2',
+        name: 'Nama Ketua 2 MPK',
+        kelas: 'VIII-B',
+        photo: 'https://placehold.co/380x500/b91c1c/ffffff?text=Ketua+2+MPK',
+        summary: 'Berperan mengawasi kedisiplinan anggota MPK, mengawal tata tertib musyawarah, serta memantau keterlaksanaan hasil keputusan sidang.',
+        tasks: [
+          'Mengawasi kedisiplinan dan keaktifan perwakilan kelas 7, 8, dan 9.',
+          'Memantau tindak lanjut rekomendasi dan evaluasi MPK terhadap kegiatan sekolah.',
+          'Membantu kelancaran komunikasi antara pengurus inti dan anggota komisi.'
+        ]
+      }
+    ];
+
+    let currentIntiIndex = 0;
+
+    function renderIntiModalContent(index) {
+      const data = KETUA_MPK_DATA[index];
+      if (!data) return;
+      currentIntiIndex = index;
+
+      const photoEl = document.getElementById('intiModalPhoto');
+      const roleEl = document.getElementById('intiModalRole');
+      const classEl = document.getElementById('intiModalClass');
+      const nameEl = document.getElementById('intiModalName');
+      const summaryEl = document.getElementById('intiModalSummary');
+      const tasksEl = document.getElementById('intiModalTasks');
+
+      if (photoEl) {
+        photoEl.src = data.photo;
+        photoEl.alt = `${data.name} - ${data.role}`;
+      }
+      if (roleEl) roleEl.textContent = data.role;
+      if (classEl) classEl.textContent = data.kelas;
+      if (nameEl) nameEl.textContent = data.name;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (tasksEl) {
+        tasksEl.innerHTML = data.tasks
+          .map(
+            (task) =>
+              `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-600 dark:bg-red-400 mt-2 shrink-0"></span><span>${task}</span></li>`
+          )
+          .join('');
+      }
+    }
+
+    function openIntiModal(index) {
+      const modal = document.getElementById('intiDetailModal');
+      const backdrop = document.getElementById('intiModalBackdrop');
+      const card = document.getElementById('intiModalCard');
+      if (!modal || !backdrop || !card) return;
+
+      renderIntiModalContent(index);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.documentElement.style.overflowY = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.style.opacity = '1';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      });
+    }
+
+    function closeIntiModal() {
+      const modal = document.getElementById('intiDetailModal');
+      const backdrop = document.getElementById('intiModalBackdrop');
+      const card = document.getElementById('intiModalCard');
+      if (!modal || !backdrop || !card) return;
+
+      backdrop.style.opacity = '0';
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.95)';
+      document.documentElement.style.overflowY = '';
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 250);
+    }
+
+    function navigateIntiModal(step) {
+      const total = KETUA_MPK_DATA.length;
+      const nextIndex = (currentIntiIndex + step + total) % total;
+      renderIntiModalContent(nextIndex);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('intiDetailModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeIntiModal();
+      if (e.key === 'ArrowRight') navigateIntiModal(1);
+      if (e.key === 'ArrowLeft') navigateIntiModal(-1);
+    });
+  </script>
+</body>
+</html>
